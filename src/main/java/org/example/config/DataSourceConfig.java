@@ -12,7 +12,7 @@ public class DataSourceConfig {
     public DataSource dataSource() {
         DriverManagerDataSource ds = new DriverManagerDataSource();
         ds.setDriverClassName(System.getenv().getOrDefault("DB_DRIVER", "org.postgresql.Driver"));
-        ds.setUrl(System.getenv().getOrDefault("DB_URL", "jdbc:postgresql://localhost:5432/weatherdb"));
+        ds.setUrl(System.getenv().getOrDefault("DB_URL", "jdbc:postgresql://localhost:5432/weatherdb?characterEncoding=UTF-8"));
         ds.setUsername(System.getenv().getOrDefault("DB_USERNAME", "postgres"));
         ds.setPassword(System.getenv().getOrDefault("DB_PASSWORD", "admin"));
         return ds;

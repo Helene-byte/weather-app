@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 
 import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -90,6 +91,29 @@ public class AuthController {
         }
         String hashed = BCrypt.hashpw(password, BCrypt.gensalt());
         userRepository.save(new User(username, hashed));
+        return "redirect:/sign-in";
+    }
+
+    @PostMapping("/logout")
+    public String logout(HttpServletRequest request, HttpServletResponse response) {
+        // Удаляем cookie SESSION_ID
+        Cookie cookie = new Cookie("SESSION_ID", "");
+        cookie.setPath("/weatherapp");
+        cookie.setMaxAge(0);
+        response.addCookie(cookie);
+
+        // (Опционально) Можно
+//        удалить сессию из БД, если нужно
+        // Например:
+         Cookie[] cookies = request.getCookies();
+         if (cookies != null) {
+             for (Cookie c : cookies) {
+                 if ("SESSION_ID".equals(c.getName())) {
+                     sessionRepository.deleteById(UUID.fromString(c.getValue()));
+                 }
+             }
+         }
+
         return "redirect:/sign-in";
     }
 }

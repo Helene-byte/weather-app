@@ -33,4 +33,9 @@ public class SessionRepository {
             return null;
         }
     }
+
+    public void deleteById(UUID id) {
+        String sql = "DELETE FROM sessions WHERE id = ?";
+        jdbcTemplate.update(sql, id);
+    }
 }

@@ -16,7 +16,6 @@ public class LocationService {
 
     public List<Location> getLocationsForUser(int userId) {
         List<Location> locations = locationRepository.findByUserId(userId);
-        // Для каждой локации получаем погоду и заполняем поля
         for (Location loc : locations) {
             var weather = openWeatherService.getWeatherSync(loc.getLatitude().doubleValue(), loc.getLongitude().doubleValue());
             loc.setTemp(weather.getTemp());
@@ -26,5 +25,13 @@ public class LocationService {
             loc.setIcon(weather.getIcon());
         }
         return locations;
+    }
+
+    public void addLocationForUser(int userId, String name, double lat, double lon, String country, String state) {
+        locationRepository.save(new Location(name, userId, lat, lon, country, state));
+    }
+
+    public void deleteLocation(int locationId) {
+        locationRepository.deleteById(locationId);
     }
 }

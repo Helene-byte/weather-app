@@ -1,0 +1,2 @@
+ALTER TABLE locations ADD COLUMN country VARCHAR(255);
+ALTER TABLE locations ADD COLUMN state VARCHAR(255);

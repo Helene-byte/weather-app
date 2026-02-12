@@ -22,7 +22,18 @@ public class LocationRepository {
                     .getInt("user_id"));
             loc.setLatitude(BigDecimal.valueOf((rs.getDouble("latitude"))));
             loc.setLongitude(BigDecimal.valueOf((rs.getDouble("longitude"))));
+            loc.setCountry(rs.getString("country"));
             return loc;
         }, userId);
+    }
+
+    public void save(Location location) {
+        String sql = "INSERT INTO locations (name, user_id, latitude, longitude, country, state) VALUES (?, ?, ?, ?, ?, ?)";
+        jdbcTemplate.update(sql, location.getName(), location.getUserId(), location.getLatitude(), location.getLongitude(), location.getCountry(), location.getState());
+    }
+
+    public void deleteById(int id) {
+        String sql = "DELETE FROM locations WHERE id = ?";
+        jdbcTemplate.update(sql, id);
     }
 }
