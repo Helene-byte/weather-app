@@ -12,7 +12,8 @@ public class SpringMvcDispatcherServletInitializer extends AbstractAnnotationCon
                 PersistenceConfig.class,
                 SessionConfig.class,
                 HttpClientConfig.class,
-                JacksonConfig.class
+                JacksonConfig.class,
+                WebConfig.class
         };
     }
 

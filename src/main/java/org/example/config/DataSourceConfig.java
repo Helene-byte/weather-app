@@ -14,7 +14,7 @@ public class DataSourceConfig {
         ds.setDriverClassName(System.getenv().getOrDefault("DB_DRIVER", "org.postgresql.Driver"));
         ds.setUrl(System.getenv().getOrDefault("DB_URL", "jdbc:postgresql://localhost:5432/weatherdb"));
         ds.setUsername(System.getenv().getOrDefault("DB_USERNAME", "postgres"));
-        ds.setPassword(System.getenv().getOrDefault("DB_PASSWORD", "postgres"));
+        ds.setPassword(System.getenv().getOrDefault("DB_PASSWORD", "admin"));
         return ds;
     }
 

@@ -13,5 +13,9 @@ public class Location {
     private int userId;
     private BigDecimal latitude;
     private BigDecimal longitude;
-
+    private Double temp;
+    private Double feelsLike;
+    private Integer humidity;
+    private String description;
+    private String icon;
 }
